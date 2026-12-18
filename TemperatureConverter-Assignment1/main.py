@@ -32,7 +32,6 @@ def printResults(values, convertTo):
 
     print(f"Average Temperature: {calcAvg(values):.2f}{chr(176)} {convertTo.upper()}")
 
-    
 
 def main():
     print("Weekly Temperature Scale Conversion and Average Temperature")
@@ -45,10 +44,10 @@ def main():
         weekTemps[day] = getTemp(day)
 
     if convertTo == "f":
-        weekTemps = {day: convertToCelsius(temp) for day, temp in weekTemps.items()}
+        weekTemps = {day: convertToFahrenheit(temp) for day, temp in weekTemps.items()}
         printResults(weekTemps, convertTo)
     elif convertTo == "c":
-        weekTemps = {day: convertToFahrenheit(temp) for day, temp in weekTemps.items()}
+        weekTemps = {day: convertToCelsius(temp) for day, temp in weekTemps.items()}
         printResults(weekTemps, convertTo)
 
 if __name__ == "__main__":
